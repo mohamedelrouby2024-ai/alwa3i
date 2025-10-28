@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الوعي الأدبي الإلكتروني — Mohamed Elrouby</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f9fb;
+  --card:#ffffff;
+  --accent:#0f4ea2; /* dark blue */
+  --accent-2:#00bfa5; /* teal */
+  --gold:#d4af37;
+  --muted:#556;
+  --radius:14px;
+  --glass: rgba(255,255,255,0.75);
+  --text:#122;
+}
+/* Dark mode variables (switched by .dark on body) */
+body.dark { --bg:#081025; --card:#0b1630; --accent:#2ea0ff; --accent-2:#00d0b0; --gold:#f1c970; --muted:#9fb; --glass: rgba(255,255,255,0.03); --text:#eaf6ff; }
+
+*{box-sizing:border-box;font-family:"Cairo",sans-serif}
+html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#eaf4ff);color:var(--text);-webkit-font-smoothing:antialiased}
+.container{max-width:1150px;margin:0 auto;padding:0 18px}
+
+/* TOP HEADER */
+.header{
+  background: linear-gradient(135deg,var(--accent),#2b6fb3);
+  color: white;padding:20px;border-bottom-left-radius:28px;border-bottom-right-radius:28px;
+  box-shadow:0 10px 30px rgba(15,78,162,0.18);position:relative;overflow:hidden;margin-bottom:18px;
+}
+.header .bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{
+  display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+}
+.brand .title{font-size:22px;font-weight:700}
+.brand .tag{font-size:13px;opacity:0.95}
+
+/* top icons (three icons right) */
+.top-icons{display:flex;gap:10px;align-items:center}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.12);
+  background:transparent;color:white;cursor:pointer;font-weight:700
+}
+.icon-btn .i{width:18px;height:18px;display:inline-block}
+
+/* scientists strip */
+.scientists{margin-top:14px;padding:12px;border-radius:12px;background:linear-gradient(90deg,rgba(255,255,255,0.06),transparent);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.s-card{background:rgba(255,255,255,0.04);padding:12px;border-radius:10px}
+.s-name{font-weight:700;color:#fff}
+.s-role{font-size:13px;color:rgba(255,255,255,0.95);margin-top:6px}
+.s-works{margin-top:8px;background:rgba(255,255,255,0.03);color:#dbefff;padding:8px;border-radius:8px;font-size:13px}
+
+/* OFFCANVAS */
+.offcanvas{position:fixed;top:0;right:-360px;width:360px;height:100%;background:linear-gradient(180deg,#fff,#f7fbff);box-shadow:-14px 0 30px rgba(2,6,23,0.12);padding:18px;z-index:1400;transition:0.32s;overflow:auto}
+body.dark .offcanvas{background:linear-gradient(180deg,#071225,#08172a)}
+.offcanvas.open{right:0}
+.offcanvas h3{color:var(--accent);margin:0 0 12px 0}
+.offcanvas a{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;color:var(--accent);text-decoration:none;margin-top:8px;border:1px solid #eef6fb;background:#fff}
+body.dark .offcanvas a{background:transparent;border:1px solid rgba(255,255,255,0.03);color:var(--text)}
+.close-off{background:#eee;border:0;padding:8px;border-radius:8px;cursor:pointer;margin-top:10px}
+
+/* MAIN */
+main{max-width:1150px;margin:18px auto;padding:0 18px}
+.grid{display:grid;grid-template-columns:1fr 380px;gap:18px}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+/* left column content cards */
+.card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:0 8px 28px rgba(18,34,60,0.06);margin-bottom:16px}
+.card h2{color:var(--accent);margin-top:0}
+.small{font-size:13px;color:var(--muted)}
+
+/* STORIES list */
+.story-list .story-item{padding:12px;border-radius:12px;border:1px solid #eef4fb;margin-bottom:12px;cursor:pointer;transition:0.18s;background:linear-gradient(180deg,#fff,#fbfeff)}
+body.dark .story-list .story-item{background:linear-gradient(180deg,#07122a,#08152b)}
+.story-list .story-item:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(15,78,162,0.07)}
+.story-meta{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* story modal */
+.overlay{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:1500}
+.modal{background:var(--card);width:100%;max-width:820px;border-radius:12px;padding:16px;max-height:86vh;overflow:auto}
+.modal h3{margin-top:0}
+.choice-btn{background:linear-gradient(90deg,var(--accent-2),var(--accent));color:white;padding:10px;border-radius:10px;border:0;cursor:pointer}
+
+/* WRITE form */
+form input, form textarea, form button{width:100%;padding:10px;border-radius:10px;border:1px solid #e6eef6;margin-top:8px}
+form button{background:var(--accent);color:white;border:0;cursor:pointer}
+
+/* QUIZ */
+.quiz .q{padding:12px;margin-bottom:12px;border-radius:8px;border:1px dashed #e8f3ff}
+.opts button{display:block;width:100%;text-align:right;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #e6eef6;background:#fff;cursor:pointer}
+.opts button.correct{background:linear-gradient(90deg,var(--accent-2),var(--accent));color:white}
+.opts button.wrong{background:#ffecec;border-color:#f5c2c2;color:#922}
+
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.gallery-item{padding:12px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfeff);border:1px solid #eef7fb}
+.work-title{font-weight:700;color:var(--accent)}
+
+/* AI demo */
+#aiInput{width:100%;padding:10px;border-radius:10px;border:1px solid #e6eef6}
+.ai-actions button{padding:10px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent-2),var(--accent));color:white;margin-right:8px;cursor:pointer}
+
+/* LIBRARY & COVER MAKER */
+.book{display:flex;gap:12px;align-items:flex-start}
+.book .cover{width:84px;height:110px;border-radius:6px;background:linear-gradient(135deg,var(--accent),#6aa7ff);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+.cover-preview{padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfeff);border:1px solid #eef7fb}
+
+/* MAP (simplified) */
+.map{padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfeff);border:1px solid #eef7fb}
+.map .pin{padding:8px;border-radius:8px;background:#f3faff;margin-bottom:8px}
+
+/* search bar */
+.search-bar{display:flex;gap:8px;align-items:center}
+.search-bar input{flex:1;padding:9px;border-radius:10px;border:1px solid #e6eef6}
+
+/* floating whatsapp */
+.wa-float{position:fixed;left:18px;bottom:18px;background:#25d366;color:white;padding:12px 14px;border-radius:40px;box-shadow:0 8px 30px rgba(37,211,102,0.18);z-index:1600;text-decoration:none;font-weight:700}
+
+/* footer */
+footer{margin-top:18px;padding:20px;text-align:center;background:linear-gradient(180deg,var(--accent),#1f5da1);color:white;border-top-left-radius:12px;border-top-right-radius:12px}
+
+/* small responsive */
+@media(max-width:760px){
+  .header .bar{flex-direction:column;align-items:flex-start}
+  .top-icons{align-self:flex-end}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP HEADER -->
+<header class="header">
+  <div class="container">
+    <div class="bar">
+      <div class="brand">
+        <div class="title">الوعي الأدبي الإلكتروني</div>
+        <div class="tag">بالوعي نصنع المستقبل ✨ — تصميم وبرمجة: Mohamed Elrouby</div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px">
+        <!-- Search icon + input trigger -->
+        <div class="search-bar" style="min-width:220px;max-width:360px">
+          <input id="globalSearch" placeholder="ابحث في الموقع (قصص، أعمال، علماء)..." />
+          <button class="icon-btn" id="searchBtn" title="بحث">🔎</button>
+        </div>
+
+        <div class="top-icons">
+          <button class="icon-btn" id="toggleDark" title="الوضع الليلي">🌙</button>
+          <button class="icon-btn" id="openMenu" title="القائمة">
+            <span class="i" style="transform:rotate(90deg)">≡</span>
+            القائمة
+          </button>
+          <button class="icon-btn" id="openAI" title="الذكاء الاصطناعي">🤖</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scientists / thinkers strip -->
+    <div class="scientists" aria-hidden="false" style="margin-top:12px">
+      <div class="s-card">
+        <div class="s-name">ابن سينا (Avicenna)</div>
+        <div class="s-role">طبيب وفيلسوف فارسي (980–1037)</div>
+        <div class="s-works"><strong>أهم الأعمال:</strong> القانون في الطب، كتاب الشفاء — أسس منهجًا تجريبيًا في الطب والفلسفة.</div>
+      </div>
+
+      <div class="s-card">
+        <div class="s-name">الحسن بن الهيثم</div>
+        <div class="s-role">عالم بصريات وفيزياء (965–1040)</div>
+        <div class="s-works"><strong>أهم الأعمال:</strong> كتاب المناظر — مؤسس علم البصريات التجريبية، وضع قواعد المنهج العلمي.</div>
+      </div>
+
+      <div class="s-card">
+        <div class="s-name">جابر بن حيان</div>
+        <div class="s-role">عالم كيمياء وصيدلة (721–815)</div>
+        <div class="s-works"><strong>أهم الأعمال:</strong> أبحاث في التقطير والتحويلات الكيميائية — مؤسس الكيمياء التجريبية.</div>
+      </div>
+
+      <div class="s-card">
+        <div class="s-name">نجيب محفوظ</div>
+        <div class="s-role">روائي مصري — الحاصل على نوبل (1911–2006)</div>
+        <div class="s-works"><strong>أهم الأعمال:</strong> الثلاثية (بين القصرين، قصر الشوق، السكرية) — وصف المجتمع المصري بإتقان.</div>
+      </div>
+
+      <div class="s-card">
+        <div class="s-name">طه حسين</div>
+        <div class="s-role">ناقد وأديب مصري (1889–1973)</div>
+        <div class="s-works"><strong>أهم الأعمال:</strong> الأيام، في الشعر الجاهلي — أثر كبير في الفكر الثقافي العربي الحديث.</div>
+      </div>
+
+      <div class="s-card">
+        <div class="s-name">أحمد زويل</div>
+        <div class="s-role">عالم كيمياء مصري — حاصل على نوبل (1946–2016)</div>
+        <div class="s-works"><strong>أهم الأعمال:</strong> أبحاث الفيمتوثانية — جائزة نوبل 1999، إسهام في قياس التفاعلات فائقة السرعة.</div>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<!-- OFFCANVAS MENU (right) -->
+<div class="offcanvas" id="offcanvas">
+  <h3>القائمة السريعة</h3>
+  <button class="close-off" id="closeMenu">إغلاق ✖</button>
+
+  <!-- icons + text -->
+  <a href="#stories">📚 &nbsp; القصص التفاعلية</a>
+  <a href="#write">✍️ &nbsp; اكتب قصتك</a>
+  <a href="#challenges">🧠 &nbsp; التحديات الأدبية</a>
+  <a href="#gallery">🖼️ &nbsp; معرض الإبداع</a>
+  <a href="#library">📖 &nbsp; مكتبة الوعي</a>
+  <a href="#cover">🎨 &nbsp; صمم غلاف قصتك</a>
+  <a href="#map">🗺️ &nbsp; خريطة الأدب</a>
+  <a href="#ai">🤖 &nbsp; الذكاء الأدبي</a>
+  <a href="#honors">🏅 &nbsp; لوحة الشرف</a>
+  <a href="#news">📰 &nbsp; الأخبار الثقافية</a>
+  <a href="#contact">📞 &nbsp; تواصل</a>
+
+  <div style="margin-top:16px;padding:12px;border-radius:10px;background:linear-gradient(90deg,#fff8ec,#fffdf6);border:1px solid #f4e9d0">
+    <strong>تجربة الذكاء الأدبي</strong>
+    <p style="margin:8px 0;font-size:14px;color:#6b6b6b">اكتب فكرة وسنقترح بيت شعر أو بداية قصة.</p>
+    <a href="#ai" style="display:block;padding:10px;border-radius:8px;background:linear-gradient(90deg,var(--accent-2),var(--accent));color:white;text-align:center;text-decoration:none;font-weight:700">افتح منصة الذكاء الاصطناعي</a>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="container">
+  <div class="grid">
+    <!-- LEFT column -->
+    <div>
+
+      <!-- STORIES -->
+      <section id="stories" class="card">
+        <h2>📖 القصص التفاعلية</h2>
+        <p class="small">اضغط على أي عنوان لفتح القصة كاملة وتجربة الاختيارات التفاعلية.</p>
+        <div class="story-list" id="storyList">
+          <!-- story items injected by JS (but we have HTML fallback) -->
+        </div>
+      </section>
+
+      <!-- AI PLATFORM -->
+      <section id="ai" class="card">
+        <h2>🤖 منصة الذكاء الأدبي</h2>
+        <p class="small">جرّب تحويل فكرة قصيرة إلى بيت شعر أو بداية قصة أو عنوان.</p>
+        <input id="aiInput" placeholder="اكتب فكرة (مثلاً: فتاة تلاحق نجمة)..." />
+        <div class="ai-actions" style="margin-top:10px">
+          <button onclick="aiGenerate('poem')">✒️ حولها إلى بيت شعر</button>
+          <button onclick="aiGenerate('start')">📚 اصنع بداية قصة</button>
+          <button onclick="aiGenerate('title')">🏷️ اقترح عنوانًا</button>
+        </div>
+        <div id="aiOutput" style="margin-top:12px;padding:12px;background:#fbfeff;border-radius:10px;border:1px solid #eef7fb;min-height:70px"></div>
+      </section>
+
+      <!-- CHALLENGES -->
+      <section id="challenges" class="card">
+        <h2>🧠 التحديات الأدبية</h2>
+        <p class="small">اختبر معلوماتك أو اقبل تحدي الكتابة.</p>
+        <div class="quiz" id="quizArea">
+          <!-- 8 challenges (JS will fill interactions) -->
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section id="gallery" class="card">
+        <h2>🌟 معرض الإبداع</h2>
+        <p class="small">نماذج مختارة من الأعمال (قصة، شعر، فكرة مبتكرة).</p>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </section>
+
+      <!-- LIBRARY -->
+      <section id="library" class="card">
+        <h2>📚 مكتبة الوعي</h2>
+        <p class="small">مقتطفات وكتب مفتوحة المصدر — ملخّصات وروابط للقراءة.</p>
+        <div class="book" style="gap:12px">
+          <div class="cover">ك1</div>
+          <div style="flex:1">
+            <div style="font-weight:700">كليلة ودمنة (مقتطف)</div>
+            <div class="small" style="margin-top:6px">مجموعة حكايات قديمة — حكمة وموعظة في قصص قصيرة.</div>
+          </div>
+        </div>
+        <div style="height:10px"></div>
+        <div class="book">
+          <div class="cover" style="background:linear-gradient(135deg,#ff7a00,#ffc857)">ك2</div>
+          <div style="flex:1">
+            <div style="font-weight:700">مقدمة ابن خلدون (مقتطف)</div>
+            <div class="small" style="margin-top:6px">مقدمة في التاريخ والاجتماع — ملخّص مبسط للشباب.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COVER MAKER -->
+      <section id="cover" class="card">
+        <h2>🎨 صمم غلاف قصتك</h2>
+        <p class="small">اكتب عنوان القصة واختر لون الخلفية — ستحصل على معاينة غلاف بسيطة.</p>
+        <input id="coverTitle" placeholder="عنوان قصتك..." />
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <input id="coverColor" type="color" value="#6aa7ff" style="padding:6px;border-radius:8px;border:1px solid #e6eef6" />
+          <button onclick="generateCover()">إنشاء الغلاف</button>
+        </div>
+        <div id="coverPreview" class="cover-preview" style="margin-top:10px"></div>
+      </section>
+
+      <!-- MAP -->
+      <section id="map" class="card">
+        <h2>🗺️ خريطة الأدب (مبسطة)</h2>
+        <p class="small">مواقع ولادة العلماء والمبدعين ومعلومة سريعة عن كلٍ منهم.</p>
+        <div class="map">
+          <div class="pin"><strong>بخارى</strong> — ابن سينا: مؤلفات في الطب والفلسفة.</div>
+          <div class="pin"><strong>البصرة/الكوفة</strong> — جابر بن حيان: الكيمياء التجريبية.</div>
+          <div class="pin"><strong>مصر</strong> — نجيب محفوظ، طه حسين، أحمد زويل — إسهامات في الأدب والعلوم.</div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- RIGHT column (sidebar) -->
+    <aside>
+      <div class="card">
+        <h3 style="margin:0 0 8px 0">🔎 بحث سريع</h3>
+        <input id="sideSearch" placeholder="اكتب كلمة للبحث..." />
+        <div style="margin-top:10px;font-size:13px;color:var(--muted)">انقر على نتيجة البحث لفتح القسم المرتبط.</div>
+        <div id="searchResults" style="margin-top:10px"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px 0">✨ اقتباس اليوم</h3>
+        <div id="dailyQuote" style="font-style:italic;padding:12px;background:linear-gradient(180deg,#fff,#fbfeff);border-radius:10px;border:1px solid #eef7fb"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px 0">🏅 لوحة الشرف</h3>
+        <div style="padding:8px;background:linear-gradient(180deg,#fff,#fbfeff);border-radius:10px">
+          <div style="font-weight:700">أسماء مميزة</div>
+          <div class="small" style="margin-top:6px">سوف تُعرض هنا أسماء المشاركين الفاعلين — احتفظ بمكان لتشجيع المبدعين.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px 0">📰 أحدث الأخبار</h3>
+        <div style="padding:8px;background:linear-gradient(180deg,#fff,#fbfeff);border-radius:10px">
+          <div style="font-weight:700">معرض الكتاب القادم</div>
+          <div class="small" style="margin-top:6px">تابع الفعاليات الثقافية المحلية — تحديثات مستقبلية.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px 0">📞 تواصل سريع</h3>
+        <div style="text-align:center">
+          <a class="wa-float" href="https://wa.me/201122400633" target="_blank" style="position:static;display:inline-block;padding:10px 16px;border-radius:8px;background:#25d366;color:#fff;text-decoration:none">💬 واتساب — 01122400633</a>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</main>
+
+<!-- floating whatsapp fixed -->
+<a class="wa-float" href="https://wa.me/201122400633" target="_blank">واتساب</a>
+
+<!-- STORY MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal">
+    <button id="closeModal" style="float:left;border:0;background:#eee;padding:6px;border-radius:8px;cursor:pointer">إغلاق ✖</button>
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody" style="white-space:pre-line;padding-top:8px"></div>
+    <div class="choices" id="modalChoices" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<footer>
+  © 2025 الوعي الأدبي الإلكتروني — تصميم وبرمجة: Mohamed Elrouby
+</footer>
+
+<script>
+/* ===========================
+   Data: stories, gallery, quiz, quotes
+   =========================== */
+const storiesData = [
+  {id:'s1', title:'رحلة في عالم الحروف', time:'3 دقائق', body:`في صباح صافٍ وجد سامر كتاباً قديمًا في المكتبة. عندما فتحه، هبت رياح من الحروف... سامر تعلم أن الحروف ليست مجرد رموز بل نوافذ لعوالم لا تُحصى. وعاد إلى بيته وهو يحمل فكرة أن يكتب كل يوم.` , choices:[
+    {txt:'أعِد قراءة الكتاب', nxt:'قرأ سامر الفقرة مرتين واكتشف مخبأً لقصصٍ أعمق؛ بدأ مشروعه الصغير: أن يكتب يوميا.'},
+    {txt:'أغلق الكتاب واحتفظ به', nxt:'وضع الكتاب على الرف وبدأ يدوّن أفكاره؛ بعد أيام قرأ قصته أمام أصدقائه.'}
+  ]},
+
+  {id:'s2', title:'مغامرة في مدينة العلم', time:'4 دقائق', body:`ليلى دخلت مدينة العلم حيث الشوارع مصنوعة من أفكار. قابلت عالماً علّمها تجربة بسيطة صنعت قوس قزح شمعي. تعلمت أن الفضول مفتاح كل اكتشاف.`, choices:[
+    {txt:'جرّب المختبر', nxt:'صنعت ليلى نموذجًا وأدهشت الجميع؛ علمها أن التجربة أقوى المعلمين.'},
+    {txt:'استعِر كتابًا', nxt:'قرأت عن مخترعين صغار وبدأت تجرب أفكارها يوميًا.'}
+  ]},
+
+  {id:'s3', title:'زمن الشعراء', time:'3 دقائق', body:`وجد يوسف دفترًا قديمًا يضم أبياتًا عن البحر والحلم. قرر أن يكتب بيتًا كل يوم حتى امتلأ دفتره وأنار دربه.` , choices:[
+    {txt:'يكتب بيتًا اليوم', nxt:'كتب بيتًا عن نور الصباح؛ أعجب به رفيقه وطلب المزيد.'},
+    {txt:'يُحتفظ بالدفتر', nxt:'قرأه كل صباح واستلهم بيتًا جديدًا.'}
+  ]},
+
+  {id:'s4', title:'أسطورة القلم الذهبي', time:'3 دقائق', body:`قلمٌ ذهبيّ يَجسِّد ما تكتب. استخدمه فتىٌ طيب لكتابة رسالة رحمة فانطلقت مبادرات حسنة. تعلّم أن الكلمة مسؤولية.` , choices:[
+    {txt:'يستخدم القلم للخير', nxt:'كتب عن الخير ونمت المبادرات في البلدة؛ صار القلم رمز أمل.'},
+    {txt:'يكتب قصة خيالية', nxt:'ابتكر قصةً أضفت حيوية على الحياة دون أن تضر أحدًا.'}
+  ]},
+
+  {id:'s5', title:'صراع المعرفة', time:'5 دقائق', body:`نقاش بين معتقدين أن المعرفة من الكتب ومن التجربة. المسابقة العملية أوضحت أن المزج بينهما أفضل.` , choices:[
+    {txt:'عرض مشروع عملي', nxt:'عرضوا جهازًا بسيطًا وأثبتوا أن التطبيق يكمل النظرية.'},
+    {txt:'نشر ورقة عن القراءة', nxt:'نالت تقدير الحضور وأكدت أهمية الكتاب.'}
+  ]},
+
+  {id:'s6', title:'صديق الكتاب', time:'3 دقائق', body:`كتابٌ قديم صار صديقًا لطفلة. صار يروي لها قصصًا تمنحها شجاعة وتعلمها أن الأشياء تحب كما البشر.` , choices:[
+    {txt:'قراءة كل ليلة', nxt:'أصبحت العادة تقرّب الأسرة وزاد حب القراءة.'},
+    {txt:'كتابة شعر للكتاب', nxt:'نشرت قصيدة شكر فابتسم الكتاب كما لو كان حياً.'}
+  ]},
+
+  {id:'s7', title:'الحرف المفقود', time:'4 دقائق', body:`اختفى حرف من الأبجدية، وفقدت الكلمات معانيها. بحث الأطفال عن الحرف في الكتب القديمة حتى وجدوه.` , choices:[
+    {txt:'بحث في المكتبة', nxt:'وجدوا الحرف مختومًا فاستعادوا اللغة.'},
+    {txt:'اخترعوا حرفا', nxt:'ابتكروا رمزًا لكنهم أدركوا أن الأصل لا يُعوّض.'}
+  ]},
+
+  {id:'s8', title:'بين الكلمات', time:'3 دقائق', body:`سامي رأى فجوة بين كلمتين؛ تجربة ملأها بكلمة فغيّر المعنى كله. فهم أن الصمت جزء من البلاغة.` , choices:[
+    {txt:'يقرأ بصوتٍ مرتفع', nxt:'أدرك الحضور قوة النطق والتأثير.'},
+    {txt:'يكتب تعليقًا', nxt:'نشر مقالًا يشرح دور الصمت في البلاغة.'}
+  ]},
+
+  {id:'s9', title:'المستقبل يبدأ الآن', time:'4 دقائق', body:`طفل رسم مكتبة ذكية تعرض نصوصًا حسب مستوى القارئ. بدأ مشروعًا صغيرًا وكشف أن الأفكار اليوم تصنع المستقبل.` , choices:[
+    {txt:'طلب دعم المدرسة', nxt:'نظم عرضًا وأقنع معلمين بتجربة الفكرة.'},
+    {txt:'بنى نموذجًا', nxt:'اختبر نموذجه مع أصدقائه وكانت نتيجة مشجعة.'}
+  ]},
+
+  {id:'s10', title:'لغة النور', time:'3 دقائق', body:`لغة تظهر لمن يستمعون بقلوبهم؛ فتاة تعلمت الرسائل البسيطة فأصبحت تمنح الأمان والطمأنينة.` , choices:[
+    {txt:'تعلّم الرسالة', nxt:'كتبت رسالة فابتسم جارٌ تغير مزاجه.'},
+    {txt:'تتعلم بالغناء', nxt:'الغناء كان لغة قريبة من النور.'}
+  ]}
+];
+
+const gallerySamples = [
+  {title:'أحلام من ورق', author:'سارة علي', text:'فتاة تصنع طائرة من الورق تحمل أمنياتها.'},
+  {title:'نبض الحروف', author:'أحمد م.', text:'بيت شعر عن الحروف التي تحيا في الليل.'},
+  {title:'زهرة الأمل', author:'ليلى ر.', text:'فتاة زرعت زهرة فتبدلت البلدة.'},
+  {title:'قلم وورقة', author:'محمود', text:'حوار بين قلم وورقة عن قيمة الكتابة.'},
+  {title:'صنعة صغيرة', author:'دانة', text:'تجربة تجمع بين الضوء والخيال.'},
+  {title:'ليل المدينة', author:'هشام', text:'وصف صوري لليل المدينة.'},
+  {title:'رسالة للأطفال', author:'مريم', text:'رسالة بسيطة تشجع القراءة.'},
+  {title:'النافذة', author:'سعد', text:'نافذة تطل على حديقة تحكي قصصًا.'},
+  {title:'حكاية القمر', author:'نور', text:'قصة عن قمر يزور الأحلام.'},
+  {title:'بياض الحروف', author:'رائدة', text:'شعر عن ابتسامة الحروف.'}
+];
+
+const quizData = [
+  {q:'1) أكمل البيت: "سالت على شفتيك همسةُ ___"', opts:['هواء','حُلم','قمر'], correct:1},
+  {q:'2) من هو مؤلف "الأيام"؟', opts:['نجيب محفوظ','طه حسين','ابن سينا'], correct:1},
+  {q:'3) أي كتابة صحيحة إملائيًا؟', opts:['مدرَسة','مدرسة','مدرسه'], correct:1},
+  {q:'4) المرادف لكلمة "بليغ"؟', opts:['صامت','فصيح','قاسي'], correct:1},
+  {q:'5) اختر الكلمة المناسبة: "كتب محمد ___ رسالة."', opts:['بـ','على','في'], correct:0},
+  {q:'6) اكمل المثل: "من جدّ وجد، ومن ___"', opts:['زرع حصد','لعب ندم','جلس راحة'], correct:0},
+  {q:'7) أي نوع أدبي هو "القصيدة"؟', opts:['شعر','مسرحية','مقالة'], correct:0},
+  {q:'8) أي كلمة تحوي تاء مربوطة؟', opts:['كتاب','مدرسة','قلم'], correct:1}
+];
+
+const quotes = [
+  {by:'نجيب محفوظ', text:'الكتب لا تُكتب لتُقرأ مرة، بل لتُقرأ مراراً وتولّد تفكيراً.'},
+  {by:'ابن سينا', text:'العلمُ ما نَفَعَ، لا ما حُفظ.'},
+  {by:'طه حسين', text:'اقرأ لتعلم، وعلّم من قرأ.'},
+  {by:'أحمد زويل', text:'الفضول هو البداية دائماً.'},
+  {by:'جابر بن حيان', text:'التجربة خير دليل.'},
+  {by:'ابن خلدون', text:'كل حضارة لها تاريخها الذي يعلّمنا.'}
+];
+
+/* ===========================
+   Render initial UI content
+   =========================== */
+const storyListEl = document.getElementById('storyList');
+storiesData.forEach(s=>{
+  const div = document.createElement('div'); div.className='story-item card';
+  div.dataset.id = s.id;
+  div.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><strong>${s.title}</strong><span class="small">${s.time}</span></div><div class="small" style="margin-top:6px">${s.body.slice(0,120)}...</div>`;
+  div.addEventListener('click', ()=> openStory(s.id));
+  storyListEl.appendChild(div);
+});
+
+/* gallery */
+const galleryGrid = document.getElementById('galleryGrid');
+gallerySamples.forEach(w=>{
+  const d = document.createElement('div'); d.className='gallery-item';
+  d.innerHTML = `<div class="work-title">${esc(w.title)}</div><div style="margin-top:6px;color:var(--muted)"><strong>بقلم:</strong> ${esc(w.author)}</div><div style="margin-top:8px;white-space:pre-wrap">${esc(w.text)}</div>`;
+  galleryGrid.appendChild(d);
+});
+
+/* quiz render */
+const quizArea = document.getElementById('quizArea');
+quizData.forEach((q,idx)=>{
+  const div = document.createElement('div'); div.className='q';
+  div.innerHTML = `<strong>${q.q}</strong><div class="opts" data-idx="${idx}" style="margin-top:8px"></div>`;
+  quizArea.appendChild(div);
+  const opts = div.querySelector('.opts');
+  q.opts.forEach((o,i)=>{
+    const b = document.createElement('button'); b.textContent = o; b.dataset.correct = (i===q.correct?'1':'0');
+    b.addEventListener('click', ()=> {
+      if(div.dataset.answered) return;
+      div.dataset.answered = '1';
+      if(b.dataset.correct==='1'){ b.classList.add('correct'); score++; }
+      else { b.classList.add('wrong'); }
+    });
+    opts.appendChild(b);
+  });
+});
+const submitQuizBtn = document.createElement('div');
+submitQuizBtn.style.textAlign='center';
+submitQuizBtn.style.marginTop='12px';
+submitQuizBtn.innerHTML = `<button id="submitQuiz" style="padding:10px 20px;border-radius:12px;background:linear-gradient(90deg,var(--accent-2),var(--accent));color:white;border:0;cursor:pointer">تسليم الإجابات</button>`;
+quizArea.appendChild(submitQuizBtn);
+const quizResult = document.createElement('div'); quizResult.id='quizResult'; quizResult.style.display='none'; quizResult.style.marginTop='12px';
+quizArea.appendChild(quizResult);
+
+/* daily quote */
+document.getElementById('dailyQuote').textContent = `"${quotes[Math.floor(Math.random()*quotes.length)].text}"`;
+
+/* ===========================
+   Modal / story open logic
+   =========================== */
+const overlay = document.getElementById('overlay');
+const modalTitle = document.getElementById('modalTitle');
+const modalBody = document.getElementById('modalBody');
+const modalChoices = document.getElementById('modalChoices');
+
+function openStory(id){
+  const s = storiesData.find(x=>x.id===id);
+  modalTitle.textContent = s.title;
+  modalBody.textContent = s.body;
+  modalChoices.innerHTML = '';
+  (s.choices||[]).forEach(c=>{
+    const b = document.createElement('button'); b.className='choice-btn'; b.textContent = c.txt;
+    b.addEventListener('click', ()=> { modalBody.textContent = c.nxt; modalChoices.innerHTML = '<div style="margin-top:10px;color:var(--muted)">اضغط إغلاق للعودة.</div>'; });
+    modalChoices.appendChild(b);
+  });
+  overlay.style.display='flex';
+}
+document.getElementById('closeModal').addEventListener('click', ()=> overlay.style.display='none');
+overlay.addEventListener('click', (e)=> { if(e.target===overlay) overlay.style.display='none'; });
+
+/* ===========================
+   Write form logic (adds to gallery as "pending")
+   =========================== */
+document.getElementById('writeForm')?.addEventListener('submit', function(e){
+  e.preventDefault();
+  const a = document.getElementById('authorName').value || 'مشارك';
+  const t = document.getElementById('storyTitle').value;
+  const c = document.getElementById('storyContent').value;
+  const div = document.createElement('div'); div.className='gallery-item';
+  div.innerHTML = `<div class="work-title">${esc(t)}</div><div style="margin-top:6px;color:var(--muted)"><strong>بقلم:</strong> ${esc(a)} (قيد المراجعة)</div><div style="margin-top:8px;white-space:pre-wrap">${esc(c)}</div>`;
+  galleryGrid.prepend(div);
+  document.getElementById('writeMsg').style.display='block';
+  this.reset();
+});
+
+/* ===========================
+   Quiz logic
+   =========================== */
+let score = 0;
+document.getElementById('submitQuiz').addEventListener('click', ()=>{
+  const total = quizData.length;
+  quizResult.style.display='block';
+  quizResult.innerHTML = `نتيجتك: <strong>${score}</strong> من ${total}.`;
+  score=0;
+  // allow retry: clear answered states and button classes
+  quizArea.querySelectorAll('.q').forEach(q=>{
+    q.removeAttribute('data-answered');
+    q.querySelectorAll('button').forEach(b=>{ b.classList.remove('correct','wrong'); });
+  });
+});
+
+/* ===========================
+   AI demo (local generator)
+   =========================== */
+function aiGenerate(mode){
+  const t = document.getElementById('aiInput').value.trim();
+  const out = document.getElementById('aiOutput');
+  if(!t){ out.textContent='اكتب فكرة أو كلمة أولًا.'; return; }
+  const poems = [
+    `يا من قلت "${t}"، صار القلب يبتسم للنهار.`,
+    `"${t}" — أنشودة صغيرة تهمسُ للحلم كي لا يموت.`,
+    `لو كانت الكلمات نجومًا، لكانت "${t}" أقدسها لمعانًا.`
+  ];
+  const starts = [
+    `في صباحٍ وجد بطلنا "${t}" محفوفًا بأوراقٍ تتناثر...`,
+    `قالت له الجملة "${t}" فجأة، ومن تلك الكلمات بدأت رحلة لم تُحصر.`,
+    `كانت الفكرة بسيطة: ${t} — لكنها فتحت أبوابًا لم يتخيلها أحد.`
+  ];
+  const titles = [
+    `${t} والنور المخفي`,
+    `أسرار ${t}`,
+    `رحلات في ظلال ${t}`
+  ];
+  if(mode==='poem') out.textContent = poems[Math.floor(Math.random()*poems.length)];
+  else if(mode==='start') out.textContent = starts[Math.floor(Math.random()*starts.length)];
+  else out.textContent = titles[Math.floor(Math.random()*titles.length)];
+}
+
+/* ===========================
+   Cover maker
+   =========================== */
+function generateCover(){
+  const title = document.getElementById('coverTitle').value || 'عنوان قصتك';
+  const color = document.getElementById('coverColor').value;
+  const preview = document.getElementById('coverPreview');
+  preview.innerHTML = `<div style="width:220px;height:300px;border-radius:8px;background:${color};display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px;padding:12px">${esc(title)}</div>`;
+}
+
+/* ===========================
+   Search (globalSearch and sideSearch)
+   =========================== */
+function searchSite(q){
+  q = q.trim().toLowerCase();
+  const results = [];
+  // search stories titles and bodies
+  storiesData.forEach(s=>{
+    if(s.title.toLowerCase().includes(q) || s.body.toLowerCase().includes(q)) results.push({type:'قصة', title:s.title, id:s.id});
+  });
+  // search gallery titles and text
+  gallerySamples.forEach((g,idx)=>{
+    if(g.title.toLowerCase().includes(q) || g.text.toLowerCase().includes(q)) results.push({type:'عمل', title:g.title, elIndex:idx});
+  });
+  // search scientists
+  const scientists = ['ابن سينا','الحسن بن الهيثم','جابر بن حيان','نجيب محفوظ','طه حسين','أحمد زويل'];
+  scientists.forEach(name=>{
+    if(name.includes(q) || name.toLowerCase().includes(q)) results.push({type:'عالم', title:name});
+  });
+  return results;
+}
+
+document.getElementById('searchBtn').addEventListener('click', ()=>{
+  const q = document.getElementById('globalSearch').value;
+  const res = searchSite(q);
+  if(res.length===0){ alert('لا توجد نتائج مطابقة'); return; }
+  // jump to first result if it's a story
+  const first = res[0];
+  if(first.type==='قصة'){ openStory(first.id); }
+  else alert('وجدت نتائج. تفقد قسم البحث الجانبي لمزيد من التفاصيل.');
+});
+
+document.getElementById('sideSearch').addEventListener('input', (e)=>{
+  const q = e.target.value;
+  const results = searchSite(q);
+  const out = document.getElementById('searchResults'); out.innerHTML='';
+  if(!q){ out.innerHTML=''; return; }
+  if(results.length===0) out.innerHTML='<div class="small">لا توجد نتائج</div>';
+  results.forEach(r=>{
+    const div = document.createElement('div'); div.style.padding='8px'; div.style.borderBottom='1px solid #f0f6fb';
+    div.innerHTML = `<strong>${esc(r.title)}</strong> <div class="small" style="margin-top:6px">${r.type}</div>`;
+    div.addEventListener('click', ()=> { if(r.type==='قصة') openStory(r.id); });
+    out.appendChild(div);
+  });
+});
+
+/* ===========================
+   Offcanvas open/close & AI icon & dark mode
+   =========================== */
+const off = document.getElementById('offcanvas');
+document.getElementById('openMenu').addEventListener('click', ()=> off.classList.add('open'));
+document.getElementById('closeMenu').addEventListener('click', ()=> off.classList.remove('open'));
+document.getElementById('openAI').addEventListener('click', ()=> { document.querySelector('#ai').scrollIntoView({behavior:'smooth'}); off.classList.remove('open'); });
+
+const darkToggle = document.getElementById('toggleDark');
+darkToggle.addEventListener('click', ()=>{
+  document.body.classList.toggle('dark');
+});
+
+/* ===========================
+   misc helpers
+   =========================== */
+function esc(s){ return String(s).replace(/[&<>"']/g, function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]}) }
+
+/* ===========================
+   Keyboard: close overlay with ESC
+   =========================== */
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ overlay.style.display='none'; off.classList.remove('open'); } });
+
+/* ===========================
+   Initial interactive touches: fill story modal if link in hash
+   =========================== */
+if(location.hash && location.hash.startsWith('#s')){
+  const id = location.hash.slice(1);
+  setTimeout(()=> { try{ openStory(id); }catch(e){} }, 500);
+}
+
+/* ===========================
+   Encourage mobile users: copy whatsapp when tapping CTA (optional)
+   =========================== */
+document.querySelectorAll('.wa-float').forEach(a=>{
+  a.addEventListener('click', ()=>{ /* nothing extra, opens WhatsApp */ });
+});
+</script>
+
+</body>
+</html>
